@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Global Terra — Agronegócio Premium</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+–gold: #C9A84C;
+–gold-light: #E8C97A;
+–gold-dark: #9A7B30;
+–earth: #2B1F0E;
+–earth-mid: #3D2E14;
+–earth-light: #5C4A28;
+–green-deep: #1A2E1A;
+–green-mid: #2D4A2D;
+–green-bright: #4A7C4A;
+–cream: #F5EDD8;
+–cream-light: #FAF5EA;
+–white: #FFFFFF;
+–text-muted: rgba(245,237,216,0.55);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+font-family: ‘Barlow’, sans-serif;
+background: var(–earth);
+color: var(–cream);
+overflow-x: hidden;
+cursor: none;
+}
+
+/* Custom cursor */
+.cursor {
+width: 10px; height: 10px;
+background: var(–gold);
+border-radius: 50%;
+position: fixed;
+top: 0; left: 0;
+pointer-events: none;
+z-index: 9999;
+transition: transform 0.15s ease;
+mix-blend-mode: screen;
+}
+.cursor-ring {
+width: 36px; height: 36px;
+border: 1.5px solid var(–gold);
+border-radius: 50%;
+position: fixed;
+top: 0; left: 0;
+pointer-events: none;
+z-index: 9998;
+transition: all 0.25s ease;
+opacity: 0.6;
+}
+
+/* NAV */
+nav {
+position: fixed; top: 0; left: 0; right: 0;
+z-index: 100;
+display: flex; justify-content: space-between; align-items: center;
+padding: 28px 60px;
+background: linear-gradient(180deg, rgba(43,31,14,0.95) 0%, transparent 100%);
+backdrop-filter: blur(2px);
+}
+.nav-logo {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 1.6rem;
+font-weight: 300;
+letter-spacing: 0.15em;
+color: var(–cream);
+}
+.nav-logo span { color: var(–gold); font-style: italic; }
+.nav-links { display: flex; gap: 40px; align-items: center; }
+.nav-links a {
+font-family: ‘Barlow Condensed’, sans-serif;
+font-size: 0.75rem;
+letter-spacing: 0.18em;
+text-transform: uppercase;
+color: var(–cream);
+text-decoration: none;
+opacity: 0.75;
+transition: opacity 0.2s;
+}
+.nav-links a:hover { opacity: 1; color: var(–gold-light); }
+.nav-cta {
+border: 1px solid var(–gold) !important;
+padding: 10px 24px;
+opacity: 1 !important;
+color: var(–gold) !important;
+transition: all 0.3s !important;
+}
+.nav-cta:hover { background: var(–gold) !important; color: var(–earth) !important; }
+
+/* HERO */
+.hero {
+min-height: 100vh;
+position: relative;
+display: flex; align-items: center;
+overflow: hidden;
+}
+.hero-bg {
+position: absolute; inset: 0;
+background:
+radial-gradient(ellipse 80% 60% at 65% 40%, rgba(74,124,74,0.18) 0%, transparent 60%),
+radial-gradient(ellipse 50% 80% at 80% 80%, rgba(201,168,76,0.08) 0%, transparent 50%),
+linear-gradient(135deg, #1a0e04 0%, #2B1F0E 40%, #1e2a1e 100%);
+}
+.hero-grain {
+position: absolute; inset: 0;
+background-image: url(“data:image/svg+xml,%3Csvg viewBox=‘0 0 256 256’ xmlns=‘http://www.w3.org/2000/svg’%3E%3Cfilter id=‘n’%3E%3CfeTurbulence type=‘fractalNoise’ baseFrequency=‘0.9’ numOctaves=‘4’ stitchTiles=‘stitch’/%3E%3C/filter%3E%3Crect width=‘100%25’ height=‘100%25’ filter=‘url(%23n)’ opacity=‘0.04’/%3E%3C/svg%3E”);
+opacity: 0.5;
+}
+
+/* Geometric accent */
+.hero-geo {
+position: absolute;
+right: 5%;
+top: 50%;
+transform: translateY(-50%);
+width: 520px; height: 520px;
+border: 1px solid rgba(201,168,76,0.15);
+border-radius: 50%;
+animation: rotateSlow 40s linear infinite;
+}
+.hero-geo::before {
+content: ‘’;
+position: absolute; inset: 30px;
+border: 1px solid rgba(201,168,76,0.1);
+border-radius: 50%;
+animation: rotateSlow 25s linear infinite reverse;
+}
+.hero-geo::after {
+content: ‘’;
+position: absolute; inset: 80px;
+border: 1px solid rgba(74,124,74,0.2);
+border-radius: 50%;
+}
+@keyframes rotateSlow { to { transform: translateY(-50%) rotate(360deg); } }
+
+/* Vertical text */
+.hero-vertical {
+position: absolute;
+right: 60px; top: 50%;
+transform: translateY(-50%) rotate(90deg);
+transform-origin: center center;
+font-family: ‘Barlow Condensed’, sans-serif;
+font-size: 0.65rem;
+letter-spacing: 0.3em;
+text-transform: uppercase;
+color: var(–gold);
+opacity: 0.5;
+white-space: nowrap;
+}
+
+.hero-content {
+position: relative;
+padding: 0 60px;
+max-width: 760px;
+animation: fadeUp 1.2s ease forwards;
+}
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(40px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-tag {
+display: inline-flex; align-items: center; gap: 12px;
+font-family: ‘Barlow Condensed’, sans-serif;
+font-size: 0.7rem;
+letter-spacing: 0.25em;
+text-transform: uppercase;
+color: var(–gold);
+margin-bottom: 32px;
+opacity: 0;
+animation: fadeUp 0.8s ease 0.3s forwards;
+}
+.hero-tag::before {
+content: ‘’;
+width: 32px; height: 1px;
+background: var(–gold);
+}
+
+.hero-title {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: clamp(3.5rem, 7vw, 6rem);
+font-weight: 300;
+line-height: 1.05;
+margin-bottom: 28px;
+opacity: 0;
+animation: fadeUp 0.8s ease 0.5s forwards;
+}
+.hero-title em {
+font-style: italic;
+color: var(–gold-light);
+display: block;
+}
+
+.hero-sub {
+font-size: 1rem;
+font-weight: 300;
+line-height: 1.8;
+color: var(–text-muted);
+max-width: 480px;
+margin-bottom: 52px;
+opacity: 0;
+animation: fadeUp 0.8s ease 0.7s forwards;
+}
+
+.hero-actions {
+display: flex; gap: 20px; align-items: center;
+opacity: 0;
+animation: fadeUp 0.8s ease 0.9s forwards;
+}
+
+.btn-primary {
+background: var(–gold);
+color: var(–earth);
+font-family: ‘Barlow Condensed’, sans-serif;
+font-size: 0.78rem;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+padding: 16px 36px;
+border: none;
+cursor: none;
+font-weight: 600;
+transition: all 0.3s;
+text-decoration: none;
+display: inline-block;
+}
+.btn-primary:hover { background: var(–gold-light); transform: translateY(-2px); }
+
+.btn-ghost {
+font-family: ‘Barlow Condensed’, sans-serif;
+font-size: 0.78rem;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(–cream);
+text-decoration: none;
+display: flex; align-items: center; gap: 10px;
+opacity: 0.7;
+transition: opacity 0.3s;
+}
+.btn-ghost:hover { opacity: 1; }
+.btn-ghost .arrow { font-size: 1.2rem; transition: transform 0.3s; }
+.btn-ghost:hover .arrow { transform: translateX(6px); }
+
+/* Stats bar */
+.hero-stats {
+position: absolute;
+bottom: 48px; left: 60px;
+display: flex; gap: 60px;
+opacity: 0;
+animation: fadeUp 0.8s ease 1.1s forwards;
+}
+.stat-item {}
+.stat-num {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 2.4rem;
+font-weight: 300;
+color: var(–gold-light);
+line-height: 1;
+}
+.stat-label {
+font-size: 0.68rem;
+letter-spacing: 0.15em;
+text-transform: uppercase;
+color: var(–text-muted);
+margin-top: 4px;
+}
+
+/* Scroll indicator */
+.scroll-indicator {
+position: absolute;
+bottom: 48px; right: 60px;
+display: flex; flex-direction: column; align-items: center; gap: 8px;
+opacity: 0.4;
+animation: fadeUp 0.8s ease 1.3s forwards;
+}
+.scroll-line {
+width: 1px; height: 60px;
+background: linear-gradient(to bottom, transparent, var(–gold));
+animation: scrollPulse 2s ease infinite;
+}
+@keyframes scrollPulse {
+0%, 100% { opacity: 0.4; }
+50% { opacity: 1; }
+}
+.scroll-text {
+font-family: ‘Barlow Condensed’, sans-serif;
+font-size: 0.6rem;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(–gold);
+writing-mode: vertical-rl;
+}
+
+/* DIVIDER */
+.gold-divider {
+height: 1px;
+background: linear-gradient(90deg, transparent, var(–gold), transparent);
+margin: 0;
+}
+
+/* SOBRE */
+.sobre {
+background: var(–earth-mid);
+padding: 120px 60px;
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 100px;
+align-items: center;
+}
+.sobre-label {
+font-family: ‘Barlow Condensed’, sans-serif;
+font-size: 0.7rem;
+letter-spacing: 0.25em;
+text-transform: uppercase;
+color: var(–gold);
+margin-bottom: 24px;
+display: flex; align-items: center; gap: 12px;
+}
+.sobre-label::before { content: ‘’; width: 24px; height: 1px; background: var(–gold); }
+.sobre-title {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: clamp(2.4rem, 4vw, 3.6rem);
+font-weight: 300;
+line-height: 1.15;
+margin-bottom: 32px;
+}
+.sobre-title em { font-style: italic; color: var(–gold-light); }
+.sobre-text {
+font-size: 0.95rem;
+font-weight: 300;
+line-height: 1.9;
+color: var(–text-muted);
+margin-bottom: 20px;
+}
+.sobre-right { position: relative; }
+.sobre-box {
+border: 1px solid rgba(201,168,76,0.2);
+padding: 48px;
+position: relative;
+}
+.sobre-box::before {
+content: ‘’;
+position: absolute;
+top: -1px; left: 40px; right: 40px;
+height: 3px;
+background: linear-gradient(90deg, transparent, var(–gold), transparent);
+}
+.pillar {
+margin-bottom: 36px;
+}
+.pillar:last-child { margin-bottom: 0; }
+.pillar-num {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 0.75rem;
+color: var(–gold);
+letter-spacing: 0.1em;
+margin-bottom: 8px;
+}
+.pillar-title {
+font-family: ‘Barlow Condensed’, sans-serif;
+font-size: 1.1rem;
+letter-spacing: 0.08em;
+text-transform: uppercase;
+margin-bottom: 8px;
+color: var(–cream);
+}
+.pillar-text {
+font-size: 0.88rem;
+line-height: 1.7;
+color: var(–text-muted);
+font-weight: 300;
+}
+
+/* PRODUTOS */
+.produtos {
+background: var(–green-deep);
+padding: 120px 60px;
+}
+.section-header {
+text-align: center;
+margin-bottom: 80px;
+}
+.section-label {
+font-family: ‘Barlow Condensed’, sans-serif;
+font-size: 0.7rem;
+letter-spacing: 0.25em;
+text-transform: uppercase;
+color: var(–gold);
+margin-bottom: 20px;
+}
+.section-title {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: clamp(2.4rem, 4vw, 3.4rem);
+font-weight: 300;
+line-height: 1.15;
+}
+.section-title em { font-style: italic; color: var(–gold-light); }
+
+.produtos-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 1px;
+background: rgba(201,168,76,0.1);
+}
+.produto-card {
+background: var(–green-deep);
+padding: 52px 44px;
+transition: background 0.4s;
+position: relative;
+overflow: hidden;
+}
+.produto-card::after {
+content: ‘’;
+position: absolute;
+bottom: 0; left: 0; right: 0;
+height: 2px;
+background: var(–gold);
+transform: scaleX(0);
+transform-origin: left;
+transition: transform 0.4s ease;
+}
+.produto-card:hover { background: var(–green-mid); }
+.produto-card:hover::after { transform: scaleX(1); }
+
+.produto-icon {
+font-size: 2.4rem;
+margin-bottom: 28px;
+display: block;
+}
+.produto-name {
+font-family: ‘Barlow Condensed’, sans-serif;
+font-size: 1.2rem;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+color: var(–cream);
+margin-bottom: 16px;
+}
+.produto-desc {
+font-size: 0.88rem;
+line-height: 1.8;
+color: var(–text-muted);
+font-weight: 300;
+}
+.produto-tag {
+display: inline-block;
+margin-top: 24px;
+font-family: ‘Barlow Condensed’, sans-serif;
+font-size: 0.65rem;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(–gold);
+border: 1px solid rgba(201,168,76,0.3);
+padding: 5px 14px;
+}
+
+/* FRANQUIA */
+.franquia {
+background: var(–earth);
+padding: 120px 60px;
+position: relative;
+overflow: hidden;
+}
+.franquia-bg-text {
+position: absolute;
+top: 50%; left: 50%;
+transform: translate(-50%, -50%);
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 22vw;
+font-weight: 300;
+color: rgba(201,168,76,0.03);
+white-space: nowrap;
+pointer-events: none;
+letter-spacing: -0.05em;
+}
+.franquia-inner {
+position: relative;
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 100px;
+align-items: start;
+}
+.franquia-steps {
+counter-reset: step;
+}
+.step {
+display: flex; gap: 28px;
+padding: 32px 0;
+border-bottom: 1px solid rgba(201,168,76,0.1);
+position: relative;
+}
+.step:last-child { border-bottom: none; }
+.step-num {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 3rem;
+font-weight: 300;
+color: rgba(201,168,76,0.2);
+line-height: 1;
+min-width: 50px;
+}
+.step-content {}
+.step-title {
+font-family: ‘Barlow Condensed’, sans-serif;
+font-size: 1.05rem;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+color: var(–cream);
+margin-bottom: 10px;
+}
+.step-text {
+font-size: 0.88rem;
+line-height: 1.8;
+color: var(–text-muted);
+font-weight: 300;
+}
+
+.hub-card {
+border: 1px solid rgba(201,168,76,0.25);
+padding: 52px;
+position: sticky;
+top: 120px;
+}
+.hub-card::before {
+content: ‘’;
+display: block;
+width: 48px; height: 3px;
+background: var(–gold);
+margin-bottom: 32px;
+}
+.hub-title {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 2rem;
+font-weight: 300;
+margin-bottom: 12px;
+}
+.hub-subtitle {
+font-family: ‘Barlow Condensed’, sans-serif;
+font-size: 0.75rem;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(–gold);
+margin-bottom: 32px;
+}
+.hub-features { list-style: none; }
+.hub-features li {
+padding: 14px 0;
+border-bottom: 1px solid rgba(201,168,76,0.08);
+font-size: 0.9rem;
+color: var(–text-muted);
+display: flex; align-items: center; gap: 14px;
+font-weight: 300;
+}
+.hub-features li::before {
+content: ‘◆’;
+font-size: 0.5rem;
+color: var(–gold);
+}
+
+/* CTA */
+.cta-section {
+background: linear-gradient(135deg, var(–green-deep) 0%, var(–earth) 50%, var(–green-deep) 100%);
+padding: 140px 60px;
+text-align: center;
+position: relative;
+overflow: hidden;
+}
+.cta-ring {
+position: absolute;
+width: 600px; height: 600px;
+border: 1px solid rgba(201,168,76,0.08);
+border-radius: 50%;
+top: 50%; left: 50%;
+transform: translate(-50%, -50%);
+}
+.cta-ring:nth-child(2) {
+width: 400px; height: 400px;
+border-color: rgba(201,168,76,0.12);
+}
+.cta-content { position: relative; }
+.cta-tag {
+font-family: ‘Barlow Condensed’, sans-serif;
+font-size: 0.7rem;
+letter-spacing: 0.3em;
+text-transform: uppercase;
+color: var(–gold);
+margin-bottom: 28px;
+}
+.cta-title {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: clamp(2.8rem, 5vw, 4.5rem);
+font-weight: 300;
+line-height: 1.1;
+margin-bottom: 28px;
+}
+.cta-title em { font-style: italic; color: var(–gold-light); }
+.cta-sub {
+font-size: 1rem;
+color: var(–text-muted);
+font-weight: 300;
+max-width: 480px;
+margin: 0 auto 52px;
+line-height: 1.8;
+}
+.cta-buttons { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+
+/* FOOTER */
+footer {
+background: #160f06;
+padding: 60px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+border-top: 1px solid rgba(201,168,76,0.1);
+}
+.footer-logo {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 1.4rem;
+font-weight: 300;
+letter-spacing: 0.12em;
+}
+.footer-logo span { color: var(–gold); font-style: italic; }
+.footer-mid {
+text-align: center;
+}
+.footer-tagline {
+font-family: ‘Barlow Condensed’, sans-serif;
+font-size: 0.65rem;
+letter-spacing: 0.25em;
+text-transform: uppercase;
+color: var(–text-muted);
+}
+.footer-social {
+display: flex; gap: 24px;
+}
+.footer-social a {
+font-family: ‘Barlow Condensed’, sans-serif;
+font-size: 0.7rem;
+letter-spacing: 0.15em;
+text-transform: uppercase;
+color: var(–text-muted);
+text-decoration: none;
+transition: color 0.2s;
+}
+.footer-social a:hover { color: var(–gold); }
+
+/* Scroll animation utility */
+.reveal {
+opacity: 0;
+transform: translateY(30px);
+transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible {
+opacity: 1;
+transform: translateY(0);
+}
+</style>
+
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+
+<nav>
+  <div class="nav-logo">Global <span>Terra</span></div>
+  <div class="nav-links">
+    <a href="#sobre">Sobre</a>
+    <a href="#produtos">Produtos</a>
+    <a href="#franquia">Franquias</a>
+    <a href="#contato" class="nav-cta">Seja um Franqueado</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-geo"></div>
+  <div class="hero-vertical">Agronegócio Premium · Brasil · 2024</div>
+
+  <div class="hero-content">
+    <div class="hero-tag">Agronegócio Premium</div>
+    <h1 class="hero-title">
+      Cultivando o<br>
+      <em>futuro do campo</em><br>
+      brasileiro
+    </h1>
+    <p class="hero-sub">
+      Defensivos e fertilizantes de alta performance para quem leva a sério cada hectare. Tecnologia de ponta, suporte técnico especializado e um modelo de negócio que cresce com você.
+    </p>
+    <div class="hero-actions">
+      <a href="#franquia" class="btn-primary">Quero ser Franqueado</a>
+      <a href="#produtos" class="btn-ghost">Nossos Produtos <span class="arrow">→</span></a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">Premium</div>
+      <div class="stat-label">Linha de Produtos</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">Hub</div>
+      <div class="stat-label">Técnico Exclusivo</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Suporte ao Franqueado</div>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <div class="scroll-text">Scroll</div>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- SOBRE -->
+
+<section class="sobre" id="sobre">
+  <div class="sobre-left reveal">
+    <div class="sobre-label">Quem Somos</div>
+    <h2 class="sobre-title">
+      Excelência que<br>
+      <em>transforma</em><br>
+      o agronegócio
+    </h2>
+    <p class="sobre-text">
+      A Global Terra nasce com uma missão clara: levar ao produtor rural brasileiro o que há de mais avançado em defensivos e fertilizantes premium, com o suporte técnico que o campo moderno exige.
+    </p>
+    <p class="sobre-text">
+      Nosso modelo único combina produtos de alta performance com um Hub Técnico especializado, garantindo não apenas a venda, mas o resultado real na lavoura.
+    </p>
+  </div>
+  <div class="sobre-right reveal">
+    <div class="sobre-box">
+      <div class="pillar">
+        <div class="pillar-num">01 ·</div>
+        <div class="pillar-title">Produtos Premium</div>
+        <div class="pillar-text">Linha exclusiva de defensivos e fertilizantes com formulações avançadas para máximo desempenho e eficiência.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">02 ·</div>
+        <div class="pillar-title">Hub Técnico</div>
+        <div class="pillar-text">Suporte agronômico especializado integrado à franquia, gerando valor diferencial para o produtor rural.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">03 ·</div>
+        <div class="pillar-title">Modelo Escalável</div>
+        <div class="pillar-text">Franquias estruturadas para crescer com consistência, respaldadas por marca forte e operação comprovada.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- PRODUTOS -->
+
+<section class="produtos" id="produtos">
+  <div class="section-header reveal">
+    <div class="section-label">Linha Global Terra</div>
+    <h2 class="section-title">Produtos <em>premium</em><br>para resultados reais</h2>
+  </div>
+  <div class="produtos-grid">
+    <div class="produto-card reveal">
+      <span class="produto-icon">🌿</span>
+      <div class="produto-name">Defensivos Premium</div>
+      <div class="produto-desc">Alta eficiência no controle de pragas e doenças com formulações de última geração, menor impacto ambiental e maior seletividade.</div>
+      <span class="produto-tag">Alta Performance</span>
+    </div>
+    <div class="produto-card reveal">
+      <span class="produto-icon">⚗️</span>
+      <div class="produto-name">Fertilizantes Especiais</div>
+      <div class="produto-desc">Nutrição foliar e solo com micronutrientes quelados, bioestimulantes e formulações específicas para cada cultura e fase.</div>
+      <span class="produto-tag">Linha Exclusiva</span>
+    </div>
+    <div class="produto-card reveal">
+      <span class="produto-icon">🔬</span>
+      <div class="produto-name">Biodefensivos</div>
+      <div class="produto-desc">Soluções biológicas de controle integrado de pragas, alinhadas às demandas por produção sustentável e mercados premium.</div>
+      <span class="produto-tag">Sustentável</span>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- FRANQUIA -->
+
+<section class="franquia" id="franquia">
+  <div class="franquia-bg-text">TERRA</div>
+  <div class="franquia-inner">
+    <div>
+      <div class="sobre-label reveal">Modelo de Franquia</div>
+      <h2 class="sobre-title reveal">
+        Seu negócio,<br>
+        <em>nossa estrutura</em>
+      </h2>
+      <div class="franquia-steps">
+        <div class="step reveal">
+          <div class="step-num">01</div>
+          <div class="step-content">
+            <div class="step-title">Selecione sua região</div>
+            <div class="step-text">Análise de mercado e definição de território exclusivo para operação da sua franquia Global Terra.</div>
+          </div>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">02</div>
+          <div class="step-content">
+            <div class="step-title">Capacitação completa</div>
+            <div class="step-text">Treinamento técnico e comercial intensivo, imersão no portfólio de produtos e no modelo de atendimento premium.</div>
+          </div>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">03</div>
+          <div class="step-content">
+            <div class="step-title">Ativação do Hub Técnico</div>
+            <div class="step-text">Suporte agronômico especializado disponível para sua carteira de clientes, gerando fidelização e recompra.</div>
+          </div>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">04</div>
+          <div class="step-content">
+            <div class="step-title">Crescimento com suporte</div>
+            <div class="step-text">Acompanhamento contínuo de métricas, marketing e expansão da carteira com toda a força da marca Global Terra.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+```
+<div>
+  <div class="hub-card reveal">
+    <div class="hub-title">Hub Técnico</div>
+    <div class="hub-subtitle">Diferencial Global Terra</div>
+    <p style="font-size:0.9rem; color: var(--text-muted); line-height: 1.8; margin-bottom: 32px; font-weight: 300;">
+      O Hub Técnico é o coração da nossa franquia. Engenheiros agrônomos especializados que garantem o resultado na lavoura e constroem a confiança do produtor na sua operação.
+    </p>
+    <ul class="hub-features">
+      <li>Diagnóstico técnico na propriedade</li>
+      <li>Recomendação agronômica personalizada</li>
+      <li>Acompanhamento de safra</li>
+      <li>Relatórios de performance e ROI</li>
+      <li>Treinamentos para produtores</li>
+      <li>Suporte pós-venda especializado</li>
+    </ul>
+  </div>
+</div>
+```
+
+  </div>
+</section>
+
+<!-- CTA -->
+
+<section class="cta-section" id="contato">
+  <div class="cta-ring"></div>
+  <div class="cta-ring"></div>
+  <div class="cta-content reveal">
+    <div class="cta-tag">Seja um Franqueado Global Terra</div>
+    <h2 class="cta-title">
+      Invista no<br>
+      <em>maior agronegócio</em><br>
+      do mundo
+    </h2>
+    <p class="cta-sub">
+      Junte-se à rede Global Terra e leve produtos premium com suporte técnico de excelência para os produtores da sua região.
+    </p>
+    <div class="cta-buttons">
+      <a href="https://www.instagram.com/globalterraoficial" target="_blank" class="btn-primary">Falar com o CEO</a>
+      <a href="https://wa.me/" class="btn-ghost">WhatsApp <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="footer-logo">Global <span>Terra</span></div>
+  <div class="footer-mid">
+    <div class="footer-tagline">Agronegócio Premium · Hub Técnico · Franquias</div>
+  </div>
+  <div class="footer-social">
+    <a href="https://www.instagram.com/globalterraoficial" target="_blank">@globalterraoficial</a>
+    <a href="https://www.instagram.com/ceoricardomiranda" target="_blank">@ceoricardomiranda</a>
+  </div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx - 5 + 'px';
+    cursor.style.top = my - 5 + 'px';
+  });
+  function animRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx - 18 + 'px';
+    ring.style.top = ry - 18 + 'px';
+    requestAnimationFrame(animRing);
+  }
+  animRing();
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
